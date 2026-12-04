@@ -1,1 +1,0 @@
-# Handwritten-Digit-and-Character-Recognition-System
