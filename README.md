@@ -6,6 +6,7 @@
 
 <p align="center">
   A PyTorch-based Convolutional Neural Network (<code>DigitCNN</code>) for classifying handwritten digits (<code>0</code>–<code>9</code>) from the MNIST dataset.
+  
 </p>
 
 <p align="center">
@@ -20,9 +21,11 @@
 ## Overview
 
 This repository implements an end-to-end **Handwritten Digit Recognition** pipeline using a custom 2-block Convolutional Neural Network (`DigitCNN`) built with **PyTorch**. Starting from raw MNIST CSV files, the notebook handles data normalization, tensor reshaping, stratified train/validation splitting, GPU-accelerated training, test-set evaluation, metric visualization, and model weight serialization.
+>[!TIP]
+> For a detailed layer-by-layer breakdown and system design, see [ARCHITECTURE.md](ARCHITECTURE.md).
 
-For a detailed layer-by-layer breakdown and system design, see [ARCHITECTURE.md](ARCHITECTURE.md).
-
+>[!NOTE]
+> Dataset was available on Kaggle. Refer [oddrationale/mnist-in-csv@Kaggle](https://www.kaggle.com/datasets/oddrationale/mnist-in-csv)
 ---
 
 ## Key Features
