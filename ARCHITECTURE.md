@@ -22,16 +22,18 @@ flowchart TD
 
 ```text
 Handwritten-Digit-Recognition/
+├── assets/
+│   └── banner.jpg                              # Repository header banner
 ├── dataset/
-│   ├── mnist_train.csv                    # MNIST training dataset (785 columns: label + 784 pixels)
-│   └── mnist_test.csv                     # MNIST test dataset (785 columns: label + 784 pixels)
+│   ├── mnist_train.csv                         # MNIST training dataset (785 columns: label + 784 pixels)
+│   └── mnist_test.csv                          # MNIST test dataset (785 columns: label + 784 pixels)
 ├── models/
-│   └── handwritten_digit_cnn.pth          # Exported PyTorch model state_dict
+│   └── handwritten_digit_cnn.pth               # Saved PyTorch model weights
 ├── notebooks/
-│   └── MNIST_Recognition.ipynb            # Main Colab/Jupyter notebook with full pipeline
-├── requirements.txt                       # Python dependencies
-├── ARCHITECTURE.md                        # System and model architecture documentation
-└── README.md                              # Project overview and setup instructions
+│   └── MNIST_Recognition_T4_Improved.ipynb     # Main Colab/Jupyter notebook with full pipeline
+├── requirements.txt                            # Python dependencies
+├── ARCHITECTURE.md                             # System and model architecture documentation
+└── README.md                                   # Project overview and setup instructions
 ```
 
 ---
@@ -80,10 +82,10 @@ Handwritten-Digit-Recognition/
 
 ## 5. Training, Evaluation & Persistence
 
-- **Device**: Automatically selects `cuda` if available, otherwise falls back to `cpu`.
-- **Loss Function**: `nn.CrossEntropyLoss()`
-- **Optimizer**: `optim.Adam(model.parameters(), lr=0.001)`
-- **Training Loop**: Runs for `epochs = 5`, tracking per-epoch training loss (`train_losses`) and validation accuracy (`val_accuracies`).
-- **Evaluation**: Runs `model.eval()` with `torch.no_grad()` over `test_loader` to compute overall test accuracy (%).
-- **Visualization**: Plots training loss and validation accuracy curves, and displays a 3×5 grid of 15 test images with predicted vs. actual labels using `matplotlib`.
-- **Model Export**: Saves the learned `state_dict` to `handwritten_digit_cnn.pth` via `torch.save`.
+- **Reproducibility**: `SEED = 42` fixed across `random`, `numpy`, and `torch` (CPU and CUDA).
+- **Augmentation**: `torchvision.transforms.RandomAffine(degrees=10, translate=(0.08, 0.08), scale=(0.90, 1.10), interpolation=InterpolationMode.BILINEAR, fill=0)` applied to training `DigitDataset` only.
+- **Device**: Automatically selects `cuda` (e.g., Colab T4) if available, otherwise falls back to `cpu`.
+- **Loss & Optimizer**: `nn.CrossEntropyLoss()` with `optim.Adam(model.parameters(), lr=0.001)`.
+- **Training & Checkpointing**: Runs for `EPOCHS = 5`, tracking train/validation loss and accuracy, and saves the best validation-loss checkpoint (`/content/best_mnist_cnn.pth`).
+- **Evaluation & Diagnostics**: Evaluates the best checkpoint on `test_loader`, generating `classification_report`, `ConfusionMatrixDisplay`, training curves, and misclassified sample grids.
+- **Custom Inference & Export**: Preprocesses uploaded digit images via `prepare_single_digit()` (`PIL`) and exports a dictionary (`model_state_dict`, `classes`, `input_shape`) to `/content/mnist_digit_cnn.pth`.
